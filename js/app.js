@@ -1,7 +1,7 @@
 const LATEST_ANNOUNCEMENTS = [
 
   {
-    enabled: true,
+    enabled: false,
     labelMy: "✦ အခန်းသစ်",
     labelEn: "✦ NEW",
 
@@ -15,7 +15,7 @@ const LATEST_ANNOUNCEMENTS = [
   },
 
 {
-    enabled: true,
+    enabled:  false,
     labelMy: "✦ အခန်းသစ်",
     labelEn: "✦ NEW",
 
@@ -29,7 +29,7 @@ const LATEST_ANNOUNCEMENTS = [
   },
 
   {
-    enabled: true,
+    enabled:  false,
     labelMy: "✦ အခန်းသစ်",
     labelEn: "✦ NEW",
 
@@ -43,7 +43,7 @@ const LATEST_ANNOUNCEMENTS = [
   },
 
   {
-    enabled: true,
+    enabled:  false,
     labelMy: "✦ အခန်းသစ်",
     labelEn: "✦ NEW",
 
@@ -68,6 +68,20 @@ const LATEST_ANNOUNCEMENTS = [
     descriptionEn: "Special Episode",
 
     chapterIndex: 12
+  },
+
+  {
+    enabled: true,
+    labelMy: "✦ အထူးအပိုင်း ကြားဖြတ်အပိုင်းငယ် အခန်း(၂)",
+    labelEn: "✦ SPECIAL",
+
+    titleMy: "ဒဏ္ဍာရီတစ်ခုကို ပုံဖော်ပေးသော ဘဝငယ်လေးများ",
+    titleEn: "A Voice in the Darkness",
+
+    descriptionMy: "အထူးအပိုင်း",
+    descriptionEn: "Special Episode",
+
+    chapterIndex: 13
   }
 ];
 
