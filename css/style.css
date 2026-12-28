@@ -673,7 +673,10 @@ code{font-size:.85em;color:var(--accent)}
     animation:none;
     opacity:.5;
   }
-  /* Mobile fix: keep announcement label, chapter info and Read link visible */
+
+}
+
+/* Mobile fix: keep announcement label, chapter info and Read link visible */
 @media (max-width: 680px) {
   .new-chapter-section {
     padding: 16px 14px;
@@ -736,5 +739,4 @@ code{font-size:.85em;color:var(--accent)}
     margin-top: 12px;
     padding-top: 12px;
   }
-}
 }
