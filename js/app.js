@@ -82,6 +82,19 @@ const LATEST_ANNOUNCEMENTS = [
     descriptionEn: "Special Episode",
 
     chapterIndex: 13
+  },
+  {
+    enabled: true,
+    labelMy: "✦ အထူးအပိုင်း ကြားဖြတ်အပိုင်းငယ် အခန်း(၂.၂)",
+    labelEn: "✦ SPECIAL",
+
+    titleMy: "ဒဏ္ဍာရီတစ်ခုကို ပုံဖော်ပေးသော ဘဝငယ်လေးများ",
+    titleEn: "A Voice in the Darkness",
+
+    descriptionMy: "အထူးအပိုင်း",
+    descriptionEn: "Special Episode",
+
+    chapterIndex: 14
   }
 ];
 
