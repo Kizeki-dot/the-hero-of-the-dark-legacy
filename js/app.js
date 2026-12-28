@@ -72,7 +72,7 @@ const LATEST_ANNOUNCEMENTS = [
 
   {
     enabled: true,
-    labelMy: "✦ အထူးအပိုင်း ကြားဖြတ်အပိုင်းငယ် အခန်း(၂)",
+    labelMy: "✦ အထူးအပိုင်း ကြားဖြတ်အပိုင်းငယ် အခန်း(၂.၁)",
     labelEn: "✦ SPECIAL",
 
     titleMy: "ဒဏ္ဍာရီတစ်ခုကို ပုံဖော်ပေးသော ဘဝငယ်လေးများ",
