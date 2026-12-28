@@ -673,5 +673,68 @@ code{font-size:.85em;color:var(--accent)}
     animation:none;
     opacity:.5;
   }
+  /* Mobile fix: keep announcement label, chapter info and Read link visible */
+@media (max-width: 680px) {
+  .new-chapter-section {
+    padding: 16px 14px;
+  }
 
+  .new-chapter-card {
+    padding: 14px;
+  }
+
+  .announcement-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 7px 12px;
+    min-width: 0;
+    animation: none;
+  }
+
+  .announcement-item .eyebrow {
+    grid-column: 1 / -1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+
+  .announcement-item h2 {
+    grid-column: 1 / -1;
+    min-width: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .announcement-description {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: .88rem;
+    line-height: 1.5;
+  }
+
+  .announcement-read {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface2);
+    white-space: nowrap;
+    font-size: .9rem;
+    line-height: 1.4;
+    position: relative;
+    z-index: 1;
+    touch-action: manipulation;
+  }
+
+  .announcement-item + .announcement-item {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+}
 }
