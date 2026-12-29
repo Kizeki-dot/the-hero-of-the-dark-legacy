@@ -72,6 +72,8 @@ function saveRecentReading() {
     number: chapter.number,
     titleMy: chapter.readerTitleMy || chapter.titleMy || "",
     titleEn: chapter.readerTitle || chapter.titleEn || chapter.title || "",
+    selectTitleMy: chapter.selectTitleMy || chapter.titleMy || "",
+    selectTitleEn: chapter.selectTitle || chapter.titleEn || "",
     url: window.location.pathname
   }));
 }

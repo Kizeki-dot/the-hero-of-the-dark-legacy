@@ -159,14 +159,17 @@ function setupContinueReading() {
   if (!section || !title || !subtitle || !button) return;
 
   const isMyanmar = getLanguage() === "my";
+const myanmarNumber = String(data.number).replace(/\d/g, digit => "၀၁၂၃၄၅၆၇၈၉"[digit]);
 
-  title.textContent = isMyanmar
-    ? (data.titleMy || `အခန်း ${data.number}`)
-    : (data.titleEn || `Chapter ${data.number}`);
+title.textContent = isMyanmar
+  ? (data.titleMy
+      ? String(data.titleMy).replace(/\d/g, digit => "၀၁၂၃၄၅၆၇၈၉"[digit])
+      : `အခန်း ${myanmarNumber}`)
+  : (data.titleEn || `Chapter ${data.number}`);
 
-  subtitle.textContent = isMyanmar
-    ? `အတွဲ ၁ — အခန်း ${data.number}`
-    : `Volume 01 — Chapter ${data.number}`;
+subtitle.textContent = isMyanmar
+  ? `အတွဲ ၁ — အခန်း ${myanmarNumber}${data.selectTitleMy ? ` [${data.selectTitleMy.replace(/\d/g, digit => "၀၁၂၃၄၅၆၇၈၉"[digit])}]` : ""}`
+  : `Volume 01 — Chapter ${data.number}${data.selectTitleEn ? ` [${data.selectTitleEn}]` : ""}`;
 
   button.textContent = isMyanmar ? "ဆက်ဖတ်ရန် →" : "Continue →";
 
