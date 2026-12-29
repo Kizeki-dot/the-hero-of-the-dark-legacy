@@ -109,5 +109,21 @@
   <audio id="sceneAudio" preload="auto" loop></audio>
   <script src="../js/i18n.js"></script>
   <script src="../js/reader.js"></script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register("../sw.js", {
+        scope: "../",
+        updateViaCache: "none"
+      });
+
+      await registration.update();
+    } catch (error) {
+      console.warn("App update registration failed:", error);
+    }
+  });
+}
+</script>
 </body>
 </html>
