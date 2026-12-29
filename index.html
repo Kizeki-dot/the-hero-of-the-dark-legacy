@@ -122,5 +122,21 @@
   <footer data-i18n="footer">Made as a personal reading experience.</footer>
   <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register("./sw.js", {
+        scope: "./",
+        updateViaCache: "none"
+      });
+
+      await registration.update();
+    } catch (error) {
+      console.warn("App update registration failed:", error);
+    }
+  });
+}
+</script>
 </body>
 </html>
