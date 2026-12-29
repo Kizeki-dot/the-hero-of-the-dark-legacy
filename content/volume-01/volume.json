@@ -135,16 +135,25 @@
       "readerTitle": "",
       "readerTitleMy": "ဒဏ္ဍာရီတစ်ခုကို ပုံဖော်ပေးသော ဘဝငယ်လေးများ",
       "comingSoon": false,
-      "file": "./chapters/interlude-003.txt"
+      "file": "./chapters/interlude-002-1.txt"
     },
     {
-      "number": 4.7,
+      "number": 4.6,
       "title": "",
       "titleMy": "ကြားဖြတ်အပိုင်းငယ် အခန်း(၂.၂)",
       "readerTitle": "",
       "readerTitleMy": "ဒဏ္ဍာရီတစ်ခုကို ပုံဖော်ပေးသော ဘဝငယ်လေးများ",
       "comingSoon": false,
-      "file": "./chapters/interlude-004.txt"
+      "file": "./chapters/interlude-002-2.txt"
+    },
+    {
+      "number": 4.6,
+      "title": "",
+      "titleMy": "ကြားဖြတ်အပိုင်းငယ် အခန်း(၂.၃)",
+      "readerTitle": "",
+      "readerTitleMy": "ဒဏ္ဍာရီတစ်ခုကို ပုံဖော်ပေးသော ဘဝငယ်လေးများ",
+      "comingSoon": false,
+      "file": "./chapters/interlude-002-3.txt"
     }
 
   ]
