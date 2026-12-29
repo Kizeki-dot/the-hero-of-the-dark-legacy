@@ -163,6 +163,15 @@
       "readerTitleMy": "ဒဏ္ဍာရီတစ်ခုကို ပုံဖော်ပေးသော ဘဝငယ်လေးများ",
       "comingSoon": false,
       "file": "./chapters/interlude-002-4.txt"
+    },
+    {
+      "number": 5,
+      "title": "",
+      "titleMy": "",
+      "readerTitle": "",
+      "readerTitleMy": "",
+      "comingSoon": true,
+      "file": "./chapters/chapter-005.txt"
     }
 
   ]

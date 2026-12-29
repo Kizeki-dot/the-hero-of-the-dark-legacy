@@ -34,10 +34,15 @@
 
     <div class="chapter-controls" id="chapterControls" hidden>
       <button class="chapter-arrow" id="prevChapter" type="button" aria-label="Previous chapter" data-i18n-aria="previous">←</button>
-      <label class="chapter-select-wrap">
+      <div class="chapter-select-wrap">
         <span data-i18n="chapter">Chapter</span>
-        <select id="chapterSelect" aria-label="Choose chapter"></select>
-      </label>
+        <div class="chapter-dropdown" id="chapterDropdown">
+          <button class="chapter-dropdown-toggle" id="chapterDropdownToggle" type="button" aria-expanded="false">
+            Choose chapter
+          </button>
+          <div class="chapter-dropdown-menu" id="chapterDropdownMenu" hidden></div>
+        </div>
+      </div>
       <button class="chapter-arrow" id="nextChapter" type="button" aria-label="Next chapter" data-i18n-aria="next">→</button>
     </div>
 

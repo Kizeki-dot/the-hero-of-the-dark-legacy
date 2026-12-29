@@ -83,6 +83,7 @@ const LATEST_ANNOUNCEMENTS = [
 
     chapterIndex: 13
   },
+
   {
     enabled: true,
     labelMy: "✦ အထူးအပိုင်း ကြားဖြတ်အပိုင်းငယ် အခန်း(၂.၂)",
@@ -95,7 +96,36 @@ const LATEST_ANNOUNCEMENTS = [
     descriptionEn: "Special Episode",
 
     chapterIndex: 14
+  },
+
+  {
+    enabled: true,
+    labelMy: "✦ အထူးအပိုင်း ကြားဖြတ်အပိုင်းငယ် အခန်း(၂.၃)",
+    labelEn: "✦ SPECIAL",
+
+    titleMy: "ဒဏ္ဍာရီတစ်ခုကို ပုံဖော်ပေးသော ဘဝငယ်လေးများ",
+    titleEn: "A Voice in the Darkness",
+
+    descriptionMy: "အထူးအပိုင်း",
+    descriptionEn: "Special Episode",
+
+    chapterIndex: 15
+  },
+
+  {
+    enabled: true,
+    labelMy: "✦ အထူးအပိုင်း ကြားဖြတ်အပိုင်းငယ် အခန်း(၂.၄)",
+    labelEn: "✦ SPECIAL",
+
+    titleMy: "ဒဏ္ဍာရီတစ်ခုကို ပုံဖော်ပေးသော ဘဝငယ်လေးများ",
+    titleEn: "A Voice in the Darkness",
+
+    descriptionMy: "အထူးအပိုင်း",
+    descriptionEn: "Special Episode",
+
+    chapterIndex: 16
   }
+  
 ];
 
 const menuBtn = document.getElementById("menuBtn");
@@ -194,3 +224,14 @@ function setupLatestAnnouncements() {
 document.addEventListener("DOMContentLoaded", setupLatestAnnouncements);
 document.addEventListener("languagechange", setupLatestAnnouncements);
 
+
+/* Always start at the top when the homepage is refreshed */
+window.addEventListener("pageshow", () => {
+  const navigation = performance.getEntriesByType("navigation")[0];
+
+  if (navigation?.type === "reload") {
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+    });
+  }
+});

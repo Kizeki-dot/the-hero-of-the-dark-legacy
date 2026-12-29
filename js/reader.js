@@ -8,7 +8,9 @@ const audioTitle = document.getElementById("audioTitle");
 const audioSeek = document.getElementById("audioSeek");
 const audioCurrentTime = document.getElementById("audioCurrentTime");
 const audioDuration = document.getElementById("audioDuration");
-const chapterSelect = document.getElementById("chapterSelect");
+const chapterDropdown = document.getElementById("chapterDropdown");
+const chapterDropdownToggle = document.getElementById("chapterDropdownToggle");
+const chapterDropdownMenu = document.getElementById("chapterDropdownMenu");
 const chapterControls = document.getElementById("chapterControls");
 const prevChapter = document.getElementById("prevChapter");
 const nextChapter = document.getElementById("nextChapter");
@@ -27,6 +29,36 @@ let chapters = [];
 let currentIndex = -1;
 let currentScene = null;
 const RECENT_READING_KEY = "novelRecentReading";
+
+
+const READ_CHAPTERS_KEY = "novelReadChapters";
+
+function getReadChapters() {
+  try {
+    return JSON.parse(localStorage.getItem(READ_CHAPTERS_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function isChapterRead(chapter) {
+  return getReadChapters().includes(chapter.file);
+}
+
+function markChapterAsRead(chapter) {
+  if (!chapter.file) return;
+
+  const readChapters = getReadChapters();
+
+  if (!readChapters.includes(chapter.file)) {
+    readChapters.push(chapter.file);
+    localStorage.setItem(
+      READ_CHAPTERS_KEY,
+      JSON.stringify(readChapters)
+    );
+  }
+}
+
 
 function saveRecentReading() {
   if (currentIndex < 0 || !chapters[currentIndex]) return;
@@ -51,6 +83,35 @@ function getRecentReading() {
     return null;
   }
 }
+
+
+const READ_CHAPTERS_MIGRATION_KEY = "novelReadChaptersMigrationV1";
+
+function migrateExistingReaders() {
+  if (localStorage.getItem(READ_CHAPTERS_MIGRATION_KEY)) return;
+
+  const readChapters = getReadChapters();
+  const previousReading = getRecentReading();
+
+  if (
+    previousReading &&
+    previousReading.volume === "volume-01" &&
+    Number.isInteger(previousReading.index) &&
+    previousReading.index >= 0
+  ) {
+    chapters.forEach((chapter, index) => {
+      if (index <= previousReading.index && chapter.file) {
+        if (!readChapters.includes(chapter.file)) {
+          readChapters.push(chapter.file);
+        }
+      }
+    });
+  }
+
+  localStorage.setItem(READ_CHAPTERS_KEY, JSON.stringify(readChapters));
+  localStorage.setItem(READ_CHAPTERS_MIGRATION_KEY, "true");
+}
+
 let lastSrc = "";
 let muted = false;
 let manualPausedScene = null;
@@ -228,7 +289,7 @@ async function loadChapter(index, scroll = true) {
   const chapter = chapters[index];
 
   saveRecentReading();
-  chapterSelect.value = String(index);
+  renderChapterDropdown();
   const file = chapterFileForLanguage(chapter);
   if (chapter.comingSoon && getLanguage() === "my") {
   renderComingSoonChapter(chapter);
@@ -258,6 +319,12 @@ async function loadChapter(index, scroll = true) {
     }
     const text = await response.text();
     const blocks = parseChapterText(text);
+
+    // Mark this chapter as read
+    markChapterAsRead(chapter);
+
+    // Refresh NEW indicators
+    setupChapterSelectorLabelsOnly();
     chapterContainer.innerHTML = `<p class="chapter-label">${escapeHtml(t("chapter").toUpperCase())} ${formatChapterNumber(chapter.number)}</p><h2>${escapeHtml(displayTitle)}</h2>${blocks.map(block => renderBlock(block, chapter)).join("")}`;
     prevChapter.disabled = index === 0;
     nextChapter.disabled = index === chapters.length - 1;
@@ -299,18 +366,106 @@ function formatChapterNumber(number) {
   return String(number).padStart(2, "0");
 }
 
-function setupChapterSelector() {
-  chapterSelect.innerHTML = chapters.map((chapter, index) =>
-    `<option value="${index}">${escapeHtml(t("chapter"))} ${formatChapterNumber(chapter.number)} — ${escapeHtml(chapterDisplayTitle(chapter))}</option>`
-  ).join("");
 
-  chapterControls.hidden = chapters.length === 0;
-  chapterSelect.addEventListener("change", () => loadChapter(Number(chapterSelect.value)));
-  prevChapter.addEventListener("click", () => loadChapter(currentIndex - 1));
-  nextChapter.addEventListener("click", () => loadChapter(currentIndex + 1));
-  prevChapterBottom.addEventListener("click", () => loadChapter(currentIndex - 1));
-  nextChapterBottom.addEventListener("click", () => loadChapter(currentIndex + 1));
+
+function closeChapterDropdown() {
+  chapterDropdownMenu.hidden = true;
+  chapterDropdownToggle.setAttribute("aria-expanded", "false");
 }
+
+function renderChapterDropdown() {
+  const selectedChapter = chapters[currentIndex];
+
+  chapterDropdownToggle.textContent = selectedChapter
+    ? `${t("chapter")} ${formatChapterNumber(selectedChapter.number)} — ${chapterSelectTitle(selectedChapter)}`
+    : "Choose chapter";
+
+  chapterDropdownMenu.innerHTML = chapters.map((chapter, index) => {
+    const isRead = isChapterRead(chapter);
+
+    return `
+      <button
+        type="button"
+        class="chapter-dropdown-option ${index === currentIndex ? "selected" : ""}"
+        data-index="${index}"
+      >
+        <span class="chapter-option-title">
+          ${escapeHtml(t("chapter"))}
+          ${formatChapterNumber(chapter.number)}
+          — ${escapeHtml(chapterSelectTitle(chapter))}
+        </span>
+
+        <span class="chapter-status ${isRead ? "chapter-status-read" : "chapter-status-new"}">
+          ${isRead
+            ? "READ"
+            : '<span class="sparkle">✦</span> NEW <span class="sparkle">✧</span>'}
+        </span>
+      </button>
+    `;
+  }).join("");
+}
+
+function setupChapterSelector() {
+  chapterControls.hidden = chapters.length === 0;
+
+  renderChapterDropdown();
+
+  chapterDropdownToggle.addEventListener("click", () => {
+  const opening = chapterDropdownMenu.hidden;
+
+  chapterDropdownMenu.hidden = !opening;
+  chapterDropdownToggle.setAttribute("aria-expanded", String(opening));
+
+  if (opening) {
+    requestAnimationFrame(() => {
+      const selectedOption = chapterDropdownMenu.querySelector(".chapter-dropdown-option.selected");
+
+      if (selectedOption) {
+        const menuRect = chapterDropdownMenu.getBoundingClientRect();
+        const optionRect = selectedOption.getBoundingClientRect();
+
+        chapterDropdownMenu.scrollTop += optionRect.top - menuRect.top;
+      }
+    });
+  }
+});
+
+  chapterDropdownMenu.addEventListener("click", event => {
+    const option = event.target.closest(".chapter-dropdown-option");
+    if (!option) return;
+
+    closeChapterDropdown();
+    loadChapter(Number(option.dataset.index));
+  });
+
+  document.addEventListener("click", event => {
+    if (!chapterDropdown.contains(event.target)) {
+      closeChapterDropdown();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeChapterDropdown();
+  });
+
+  prevChapter.addEventListener("click", () =>
+    loadChapter(currentIndex - 1)
+  );
+
+  nextChapter.addEventListener("click", () =>
+    loadChapter(currentIndex + 1)
+  );
+
+  prevChapterBottom.addEventListener("click", () =>
+    loadChapter(currentIndex - 1)
+  );
+
+  nextChapterBottom.addEventListener("click", () =>
+    loadChapter(currentIndex + 1)
+  );
+}
+
+
 
 function showPlayer() { player.classList.add("visible"); }
 function hidePlayer() { player.classList.remove("visible"); }
@@ -635,6 +790,7 @@ async function loadStory() {
     if (!response.ok) throw new Error(`Could not load ${VOLUME_MANIFEST} (${response.status})`);
     const data = await response.json();
     chapters = Array.isArray(data.chapters) ? data.chapters : [];
+    migrateExistingReaders();
     document.getElementById("volumeTitle").textContent = data.title || "Volume One";
     document.getElementById("volumeSubtitle").textContent = data.subtitle || "";
     setupChapterSelector();
@@ -645,6 +801,7 @@ async function loadStory() {
       return;
     }
     await loadChapter(requestedChapterIndex(), false);
+    window.scrollTo({ top: 0, behavior: "auto" });
   } catch (error) {
     loading.hidden = true;
     errorBox.hidden = false;
@@ -667,13 +824,13 @@ document.addEventListener("languagechange", async () => {
   pauseBtn.setAttribute("aria-label", audio.paused ? t("playMusic") : t("pauseMusic"));
 });
 
-function setupChapterSelectorLabelsOnly() {
-  chapterSelect.innerHTML = chapters.map((chapter, index) =>
-    `<option value="${index}">${escapeHtml(t("chapter"))} ${formatChapterNumber(chapter.number)} — ${escapeHtml(chapterDisplayTitle(chapter))}</option>`
-  ).join("");
 
-  chapterSelect.value = String(currentIndex);
+
+function setupChapterSelectorLabelsOnly() {
+  renderChapterDropdown();
 }
+
+
 
 loadStory();
 
